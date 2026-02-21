@@ -1,0 +1,1867 @@
+:: StoryTitle
+A Christmas Page Turner
+
+
+:: StoryData
+{
+  "ifid": "EE625700-569D-42B8-BE93-78FB55A70B19",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "headmasters-study",
+  "zoom": 1
+}
+
+
+:: 2nd-floor-bathroom {"position":"175,550","size":"100,100"}
+(storylet: when ($storyForPassage: '2nd-floor-bathroom'))\
+(metadata: 'title', 'Moaning Myrtles')\
+(if: $discoveredMyrtles is not true)[\
+### Searching for Moaning Myrtle's
+You and Yitz both look through the map but do not find anyplace labeled "Moaning Myrtle's."
+
+"There is no place named Moaning Myrtle's," (link-show:"you tell your Papa", ?continue).\
+|continue)[
+"I should think not," Papa says. "Where would you go to find her?"
+
+"Oh, what was it?" you ask yourself. (link-reveal:"\"Oh right, the second floor girl's bathroom!\"")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-8a-potions-slytherin.jpg">]
+You and Yitz find the label on the guest bath just next door and dash up the stairs.
+(set:$discoveredMyrtles to true)(show:?2nd-floor)\
+]](else:)[\
+### The Second Floor Girl's Bathroom (The Guest Bathroom)
+]|2nd-floor)[There isn't a lot of places to hide things here. You have a cabinet with a sink, drawers and cupboard, a toilet, a shower, some hooks with a towel and a robe which blocks the door from opening completely.
+* ($linkPersist:"Search the cabinet",[You search the cabinets but find nothing useful.])
+* ($linkPersist:"Look in the shower",[As you expect, you find nothing useful in the shower.])
+* ($linkPersist:"Shut the door",[Aha! The door covers a nook with shelves filled with towels...and a book!
+
+[[Inspect the Book!->big-necessity]]
+
+])
+* ($linkPersist:"Ask for help",[You ask Papa for some help.
+
+"It is too bad this bathroom doesn't have any shelves for holding things like towels and so forth," he says, looking pointedly at the open door.])]\
+(if:$discoveredMyrtles is true)[(show:?2nd-floor)]\
+---
+(display: 'SearchLinks')
+
+
+:: SearchLinks {"position":"425,50","size":"100,100"}
+(if: (open-storylets:)'s length > 0)[\
+  (for: each _p, ...(open-storylets:))[\
+    (if: _p's title is 'Solve the final puzzle')[\
+      (link-goto: _p's title, _p's name)
+    ](else:)[\
+      (set: _label to "Search for ")\
+      (if: (history:) contains _p's name)[(set: _label to "Go back to ")]\
+      (link-goto: _label + _p's title, _p's name)
+    ]\
+  ]\
+]
+
+
+:: all-aboard {"position":"300,675","size":"100,100"}
+### All Aboard!
+A book on the Lionel Train company. Okay, that fits.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-b-d-hogsmeade-all-aboard.jpg">
+
+There is a bookmark in the book. You pull it out to reveal a Hogwart's Express train ticket.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-b-d-hogsmeade-ticket.jpg">
+
+It would seem this path, like Hermione's ticket, has been cancelled.
+
+($removeRoom: 'hogsmeade-station')\
+(display: 'SearchLinks')
+
+
+:: arithmancy {"position":"925,425","size":"100,100"}
+(storylet: when ($storyForPassage: 'arithmancy'))\
+(metadata: 'title', 'Arithmancy')\
+(if: visits is 1)[\
+### Searching for the Arithmancy Class Room
+You remember this was one of the new ones so (link-reveal:"you look over in the extended pages of the map")[(show:?show-map)] first. Yep, it is across the house - Aba's office.
+|show-map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-3-arithmancy-infirmary.jpg">
+]\
+You and Yitz head that way...
+](else:)[\
+### Arithmancy (Aba's Office)
+]Aba has two very wide bookshelves, one shorter but longer one in the hallway and a tall wooden one behind her desk, which one do you want to search?
+* ($linkPersist:"The short white one",[The white one has three sections, which one do you want to search?
+** (link-reveal:"The closest")[: ($nope:)]
+** (link-reveal:"The middle")[: ($nope:)]
+** (link-reveal:"The farthest")[: ($nope:)]
+])
+* ($linkRevealPersist:"The tall wooden one",[ has two sections, which one do you want to search?
+** (link-reveal:"The first one")[: Yitz spots it on right away! "It was at eye level" he says. It is a //very// tatty paperback version of [[Harry Potter and the Prisoner of Azkaban->hp3-pb]]]
+** (link-reveal:"The second one")[: ($nope:)]
+])
+* ($linkPersist:"Just look around",[You look around randomly, but see nothing on the filing cabinet, her desk, oh, here is another set of shelves. Nope, nothing.])
+---
+(display: 'SearchLinks')
+
+
+:: backward-normal {"position":"50,675","size":"100,100"}
+"This has to be the way," you tell Yitz. The (link-show:"first page",?first-page) didn't have any holes, so it has to go down first.
+|first-page)[=
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/final-clue-1.jpg">
+
+"And the (link-show:"second page",?second-page) reveals 'in' and 'present' from the first page," Yitz says.
+|second-page)[=
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/final-clue-2.jpg">
+
+"And the (link-show:"third page",?third-page) gives us 'Merry Christmas' from the second page," you say.
+|third-page)[=
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/final-clue-3.jpg">
+
+"Yeah, and the (link-show:"fourth page",?fourth-page) adds 'Congratulations' and 'it' from the third page," Yitz says.
+|fourth-page)[=
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/final-clue-4.jpg">
+
+"Oh, but the (link-show:"fifth page",?fifth-page) has a blank space," you say.
+|fifth-page)[=
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/final-clue-5.jpg">
+
+"Yeah, but it does add 'library' and 'it'. Did we somehow get out of order?" Yitz asks.
+"I don't //think// so?" you say. "How could we tell? I guess we could look up the chapter name?"
+"If //only// there was some clue, possibly written on the page itself," Papa says.
+You and Yitz look carefully at both sides of the pages.
+"So she keeps leaving the letters behind," Yitz says. "And they keep stacking up."
+"Yes?" says Papa.
+"And so this page says 'with the other four,' so that means it is the fifth page," you say. "Let's keep going."
+
+You stack the (link-show:"sixth page",?sixth-page) on top and see it reveal's 'look for'.
+|sixth-page)[=
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/final-clue-6.jpg">
+
+You add the (link-show:"last page",?seventh-page) on top and it reveal's 'did' and 'it'.
+|seventh-page)[=
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/final-clue-7.jpg">
+
+You add the (link-show:"//Spell of Animadvertere//",?spell-page) to the stack to reveal the final clue. 
+|spell-page)[=
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/final-clue-8.jpg">
+
+You have to jump around a bit to follow the arrows but finally make out....
+
+//Congratulations & Merry Christmas. You did it! look for your present in the Potions Library//
+
+No need to consult a map, you know where the [[Potions room->potions]] is!
+
+
+:: big-necessity {"position":"300,550","size":"100,100"}
+### The Big Necessity
+//The Big Necessity: The Unmentionable World of Human Waste and Why It Matters//, by Rose George is a (link-show:"hardback book",?book) with an almost empty roll of toilet paper on the cover with the title on the remains of the toilet paper.
+|book)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-b-d-moaning-myrtles-big-necessity.jpg">
+]
+Inside the book, someone has folded a green piece of paper into an (link-show:"origami snake",?snake) to use as a bookmark.
+|snake)[\
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-b-d-moaning-myrtle-big-necessity-snake-2.jpg">
+]\
+
+(link-show:"You unfold the snake to reveal a note.", ?unfold)
+|unfold)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-b-d-moaning-myrtle-big-necessity-letter.jpg">
+
+You read the note to Yitz:
+<div class='letter'>
+Hermione looked in all
+of the stalls, but there
+was only silence, not even 
+Moaning Myrtle could be
+heard. "I think," she thought,
+"I should leave before
+either a troll or a snake
+comes through! There is
+nothing for me here."
+</div>
+It would seem this was a dead-end.
+
+($removeRoom: '2nd-floor-bathroom')\
+]
+(display: 'SearchLinks')
+
+
+:: boathouse {"position":"175,925","size":"100,100"}
+(storylet: when ($storyForPassage: 'boathouse'))\
+(metadata: 'title', 'the Boat House')\
+(if: visits is 1)[\
+### Searching for the Boat House
+It was only a year ago that you used this map in a <a target="_blank" href="https://www.heithcock.com/scavengerhunts/2024-clock-tower-christmas">Clocktower Christmas</a> but it still takes you a bit to (link-reveal:"find  the Boat House")[(show:?map)]. It's in the garage.|map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-3-hogsmeade-1.jpg">
+] You and Yitz march up the steps, across to the other side of the house, then down the stairs to the garage.
+
+](else:)[\
+### The Boat House (The Garage)
+]Technically, the Boat House is Aba's side of the garage, not the whole thing. That said, there is a lot of junk here.
+* ($linkPersist:"The junk table",[The junk table has a lot of things to e-waste, projects in various states, nothing for you.])
+* ($linkPersist:"The 'white' cabinets",[The 'white' cabinets are two desks stacked one on top of the other. Filled with stuff, but no books.])
+* ($linkPersist:"The shelves over the 'white' cabinets",[The shelves over the 'white' cabinets has a book! [['Piloting' by Chapman->piloting]]])
+* ($linkPersist:"The back tables",[The back tables are two long sideboard-like tables formerly used for wine bottles. Now filled with junk.])
+* ($linkPersist:"Rows of black iron shelves",[Filled with screws, odds and ends, paint, the usual - nothing unexpected.])
+---
+(display: 'SearchLinks')
+
+
+:: book-of-secrets {"position":"800,925","size":"100,100"}
+### Book of Secrets
+The (link-reveal:"Book of Secrets")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-a-d-lost-wands-book-of-secrets.jpg">
+] is very small — maybe three inches wide by three inches tall? It has an equally small slip of paper, folded in half and held together by a (link-reveal:"Ministry of Magic seal.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-a-d-lost-wands-book-of-secrets-back.jpg">
+] When unfolded, you see it is a (link-reveal:"note from the Department of Lost wands")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-a-d-lost-wands-book-of-secrets-front.jpg">
+] regretfully informing you that no wand of that description was found.
+
+You wonder if the Ministry ever helps anyone.
+---
+($removeRoom: 'lost-wands')\
+(display: 'SearchLinks')
+
+
+:: cauldron-cupboard {"position":"925,675","size":"100,100"}
+(storylet: when ($storyForPassage: 'cauldron-cupboard'))\
+(metadata: 'title', 'the Cauldron Cupboard')\
+(if: visits is 1)[\
+### Searching for the Cauldron Cupboard
+As you thought, the Cauldron Cupboard is the room your Papa calls the Larder - (link-reveal:"a large closet in back of the kitchen.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-7-great-room.jpg">
+]
+](else:)[\
+### Cauldron Cupboard (The Kitchen Larder)
+]If you were looking for a cup, or a mixing bowl, or some specific ingredient, you would be in trouble. But in the back, the top shelf is filled with cookbooks. You ($linkRevealPersist:"look through them one by one.",[
+There it is, [[the Unofficial Harry Potter Cookbook->cookbook]].])
+---
+(display: 'SearchLinks')
+
+
+:: chess-mazes {"position":"550,800","size":"100,100"}
+### Chess Mazes
+Yitz (link-reveal: "goes through the book")[(show:?book)] and examines the origami chess knight.|book)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-b-p-great-room-chess-mazes-knight-2.jpg">
+]
+He then, with some hesitation, (link-reveal:"unfolds the knight to reveal a note.")[(show:?final-clue)
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-b-p-great-room-chess-mazes-letter.jpg">]
+
+(link-reveal: "He reads the note aloud.")[
+
+<div class="letter">[$tab]Hermione wandered around the Great Room, looking in the different nooks, crannies and cupboards. The Great Room held no evidence of the enormous chess match that had once taken place here. No longer was the floor covered in chess squares. The pieces had been transfigured to merely quite large and had been stored in a cupboard.
+[$tab]“This reminds me of the scavenger hunt we did for Morgan,” Hermione mused. “Or is that still in the future?” I wish she was here to help me now!”  She continued to search through the cabinet until, amongst the pieces, she found an old book.
+[$tab]“Mazes!” Hermione moaned, “and chess mazes at that! I will never get out of here at this rate. I do not think this book, nor this room, is going to help me.
+[$tab]Perhaps there is a way out by boat? Or I could try to find the Room of Requirement to see if there was anything useful there?”
+[$tab]So saying, she kept the book, put the pieces back in the cupboard, and thought over which place to search for next.</div>(show:?final-clue)]
+
+|final-clue)[\
+"Okay, I know the Room of Requirement is a thing," says Yitz, "but you guys don't have a boat, do you?"
+
+"We have some kayaks," you say, "but I think Hermione means for us to look for the boat house."
+
+($removeRoom: 'great-room')\
+($addRoom: 'boathouse')\
+($addRoom: 'room-of-requirement')\
+(display: 'SearchLinks')
+]
+
+
+:: cookbook {"position":"1050,675","size":"100,100"}
+### The Unofficial Harry Potter Cookbook
+You (link-reveal:"go through the cookbook")[(show:?cookbook)]  as you stand by the shelves |cookbook)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-a-p-cauldron-cupboard-cookbook.jpg">
+]and (link-reveal:"a recipe for cauldron cakes (pancakes)")[(show:?recipe)] falls out. |recipe)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-a-p-cauldron-cupboard-cookbook-recipe.jpg">
+]On the back is (link-reveal:"another note.")[(show:?read-page)
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-a-p-cauldron-cupboard-cookbook-letter.jpg">
+] You (link-reveal:"read it aloud.")[
+<div class="letter">\
+Hermione went through plate after plate of cauldron cakes before pushing her plate back and saying aloud, “These cauldron cakes are delicious. They remind me of when we would sneak food back from the Three Broomsticks and eat them in the Gryffindor common room.”
+</div>(show:?read-page)\
+]
+|read-page)[\
+---
+"Do you know where this Three Broomsticks and Gryffindor are?" Yitz asks.
+
+"I //think// the Three Broomsticks is Aba's kitchen. Gryffindor is Mama and Papa's bedroom." you reply.
+
+"Great, let's go," Yitz says.
+
+($removeRoom: 'cauldron-cupboard')\
+($addRoom: 'three-broomsticks')\
+($addRoom: 'gryffindor')\
+(display: 'SearchLinks')
+]
+
+
+:: dervish-banges {"position":"675,675","size":"100,100"}
+(storylet: when ($storyForPassage: 'dervish-banges'))\
+(metadata: 'title', 'Dervish & Banges')\
+(if: visits is 1)[\
+### Searching for Dervish & Banges
+(link-reveal:"You find the label")[(show:?show-map)] for Dervish & Banges where Aba's walk-in closet would be. Unsurprisingly it is across the house from the Cauldron Cupboard.
+|show-map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-3-arithmancy-infirmary.jpg">
+]\
+You and Yitz zip over and start searching....
+](else:)[\
+### Dervish & Banges (Aba's walk-in closet)
+]Aba's closet has a seven drawer dresser, which she calls a semainier though it is fairly wide. Shelves run along beside it, under a window that looks out into the front yard. The rest of the space is taken up by a mix of hanging rods, some for coats but some doubled up for shirts and so forth. A shelf runs across the entire top for hats and things. As you would expect, it is all quite tidy but also quite packed.
+
+* ($linkPersist:"Look through the dresser",[You look through the dresser but don't find anything.])
+* ($linkPersist:"Look on the shelves under the window",[Nope, just clothes.])
+* ($linkPersist:"Look through the coats and clothes hanging up",[As you suspected, nothing.])
+* ($linkPersist:"Look on the top shelf",[You miss it the first time as it is quite high up, but there it is, [[How to Fix Damn Near Everything->fix-everything]]])
+---
+(display: 'SearchLinks')
+
+
+:: diseases {"position":"300,425","size":"100,100"}
+### Diseases and Civilization
+The book is a small light brown, almost gray. Nothing is on the front but the title is written in a very sedate script on the spine. Written in 1832, the author is François Delaporte.
+
+There is a slip of paper in the book, but it isn't comforting....
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/3-b-d-infirmary-diseases-and-civilization-prescription.jpg">
+
+It would seem this was a dead-end.
+
+($removeRoom: 'infirmary')\
+(display: 'SearchLinks')
+
+
+:: dungeons {"position":"925,550","size":"100,100"}
+(storylet: when ($storyForPassage: 'dungeons'))\
+(metadata: 'title', 'the Dungeons')\
+(if: visits is 1)[\
+### Descending into the Dungeons
+This was pretty quick, you (link-reveal:"open the map")[(show:?map)] back up to the Whomping Willow section and see that //the Dungeons// are just next door, in the Mechanical Room.|map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-8b-potions-dungeons.jpg">
+]
+You and Yitz head downstairs....
+
+](else:)[\
+### The Dungeons (The Mechanical Room)
+]The mechanical room is Papa's word for where the hot water heater and furnace are. He has also put in a bookshelf filled with everything //but// books. Oh, wait, there it is! You don't even need to go all the way inside to grab [[Harry Potter and the Goblet of Fire->hp4]].
+---
+(display: 'SearchLinks')
+
+
+:: entrance-hall {"position":"175,300","size":"100,100"}
+(storylet: when ($storyForPassage: 'entrance-hall'))\
+(metadata: 'title', 'the Entrance Hall')\
+(if: visits is 1)[\
+### Searching for the Mirror of Erised
+"And where is the Mirror of Erised?" you ask.
+
+You and Yitz both look through the map but find no labels for the Entrance Hall or the Mirror of Erised.
+
+"Come on," says Papa, "what have we always called the Mirror of Erised? Where is the only place that could be the Entrance Hall?"
+
+You finally point to the place labeled (link-reveal:"//Way to Hogsmeade//.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-7-entrance-hall.jpg">]
+
+"You got it!" says Papa.
+
+You and Yitz run over to the entrance hall...
+
+](else:)[\
+### The Mirror of Erised (The Entrance Hall)
+]The entrance hall has a rather large dark brown door set in an archway. Across from it is a floor to ceiling mirror that has been labeled "The Mirror of Erised" in several hunts. To the left is a nook with a dark green malachite slab, sitting on an old sewing machine base. A dragon made of bicycle chain links sits on the top, guarding the door. Just beyond the hall opens up into the Great Room and Kitchen.
+
+To the right are a number of hooks for coats and hats, perpetually filled. Beyond that is a door to Aba's side (labeled "Hogsmeade" on the map). To the right of the mirror is a brown closet door.
+
+What will you search [first?]<label|
+
+($linkPersist:"The table",[There is nothing under the dragon, or under the slab of malachite that makes up the table. There is a large vase with some pussywillows that light up at night, but there doesn't seem to be even a note to help you out here.(replace: ?label)[next?]])
+
+($linkPersist:"The mirror",[You search both sides of the mirror and the bottom, there doesn't seem to be any note sticking out. You feel along the top but there doesn't seem to be anything there either.(replace: ?label)[next?]])
+
+($linkPersist:"The closet",[You open the closet door, it is stuffed with shoes, shoes and more shoes. It is also packed with coats. There is a shelf at the top that is filled with hats, stacked up on each other like Bartholomew Cubbins.(replace: ?label)[next?]
+
+	(link:"Search the shelf?")[You get a better view and there on the far left of the shelf is a small brown book!(replace: ?label)[next?]
+
+	    [[Examine the brown book->notebook]]\
+    ]\
+])
+
+($linkPersist:"The door to Aba's",[You put your hand on the door knob to Aba's but Papa points out that is the way to Hogsmeade, and so is unlikely to yield anything. You close the door for now.(replace: ?label)[next?]])
+
+($linkPersist:"The coat rack",[You look through the coats on the coat rack, but assuming you aren't going to need to search every pocket of each coat, there isn't anything here.(replace: ?label)[next?]])
+---
+(display: 'SearchLinks')
+
+
+:: examine-hp1-pb-page {"position":"800,50","size":"100,100"}
+## The Replaced Page
+Papa has clearly glued a replacement page into the book!
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/0-0-a-box-hp1-pb-page.jpg" width="750" height="1000">
+
+(link:"'Did you glue a page into this book?' you ask with some disbelief")[=\
+Did you glue a page into this book?' you ask with some disbelief.
+
+"No, no," says Papa, "well, yes. Yes I did, but it is 'repositional' glue, like the stuff they use for sticky notes, so it should come out afterwards.
+
+(link-reveal:"'Hmm, well....' You read the page aloud to Yitz...")[=
+
+"Blah, blah, blah..., and then we get to..."
+
+<div class="letter">\
+'Very safe, as they're both dentists,' said Hermione.
+
+---
+Back in her room, Hermione got out her best quill and a scroll of paper and wrote a letter.
+<div class="handwriting">
+[$tab]Dear Morgan,
+
+[$tab]Merry Christmas! I do not know what has come over me. This must be the first time I am writing to you as it is my first year at Hogwarts, but I have all these memories - these strange echo's of 'what-might-have-been' and 'may-yet-be.' What if the sorting hat *had* put me in Ravenclaw? What if Harry had been put in a different house?
+
+[$tab]Silly twaddle no doubt, but I feel there is something very wrong and only by 'revisiting' those places will I find my way. I wish you could help me out!
+
+[$tab]Be that as it may, I do hope you have a very happy Christmas....</div>\
+</div>\
+
+Now what?
+($addRoom:'ravenclaw')($addRoom:'slytherin')\
+(link:"Search for the sorting hat...")[Sorry, Papa does have a sorting hat, but he tells you that isn't it.]
+(display: 'SearchLinks')
+
+
+:: filch {"position":"425,675","size":"100,100"}
+(storylet: when ($storyForPassage: 'filch'))\
+(metadata: 'title', 'Filch\'s Office')\
+(if: visits is 1)[\
+### Searching for Filch's Office
+You quickly (link-reveal:"find Filch's Office")[(show:?show-map)] - it is the upstairs closet, a small, oddly shaped room.\
+|show-map)[\
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-3-transfiguration-filch.jpg">
+] Your family calls it the "attic closet" as it stores the types of things you think about finding in an attic. You cross over to the other side of the house and up the stairs to check it out.
+
+](else:)[\
+### Filch's Office (The Attic Closet)
+]This place is a wreck! The attic closet is where all the Christmas wrapping paper and things are stored and clearly folk just started stuffing things in.
+
+Papa takes pity on you both and tells you that you are going to have to wade to the end of the room. You wade over all the ribbons and bits and bobs from wrapping presents until you get to a bookshelf at the end. Normally there are no books at all but lightbulbs and other odds and ends.
+
+But today you see a hard back version of [[Harry Potter and the Order of the Phoenix->hp5]] (the fifth book).
+---
+(display: 'SearchLinks')
+
+
+:: first-page-first {"position":"50,425","size":"100,100"}
+"And should we have the normal page face up," Yitz asks, "or should we have the 'Hermione letter' side face up?"
+
+* The [[normal page->backward-normal]] should be face-up.
+* The [[letters from Hermione->letters-up]] should be face up.
+
+
+:: fix-everything {"position":"800,675","size":"100,100"}
+### How to Fix Damn Near Everything
+Well, Dervish & Banges was supposedly a fix-it shop, so this tracks, I guess.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-a-d-dervish-and-bangs-fix-everything.jpg">
+
+There is a bookmark in the book. You pull it out - it is (link-reveal:"an origami wrench.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-a-d-dervish-and-bangs-fix-everything-wrench.jpg">
+] You unfold it to (link-reveal:"reveal a note,")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-a-d-dervish-and-bangs-fix-everything-letter.jpg">
+] which you (link-reveal:"read aloud.")[
+<div class="letter">
+[$tab]Hermione looked through the shelves at Dervish and Banges.
+Sneakoscopes, Spectrespecs, Remembrals,... 
+[$tab]"No, no," she said, "this doesn't feel right!"</div>]
+
+This doesn't fix any of your problems I'm afraid...
+
+($removeRoom: 'dervish-banges')\
+(display: 'SearchLinks')
+
+
+:: floo-network {"position":"425,300","size":"100,100"}
+(storylet: when ($storyForPassage: 'floo-network'))\
+(metadata: 'title', 'the Floo Network')\
+(if: visits is 1)[\
+### Searching for the Floo network
+You ask, "What is this about the Floo network, are we supposed to send a message? Did Hermione send a message?"
+
+"Is that one of the places on the map?" Yitz asks
+
+You and Yitz spend some minutes flipping through the map, you know it is there but you do not recall offhand which it is. You finally find it as a (link-reveal:"label for the Pizza Oven.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-7-great-room.jpg">
+] You dash over to the Kitchen.
+
+](else:)[\
+### The Floo Network (The Pizza Oven)
+]The pizza oven has a dark 'door' made of iron. You grasp it by the handle and set it on the floor. The floor of the pizza oven has been swept relatively clean and leaning against the edge is a book!
+
+[[Inspect the book->hp2-pb]]
+(display: 'SearchLinks')
+
+
+:: great-hall {"position":"675,300","size":"100,100"}
+(storylet: when ($storyForPassage: 'great-hall'))\
+(metadata: 'title', 'the Great Hall')\
+(if: visits is 1)[\
+### Searching for the Great Hall
+"Great Hall?" you say, "you mean the Great Room?"
+
+"What does the affidavit say she was doing in the Great Hall?" Papa asks in return. "What is the Great Hall in Harry Potter?"
+
+"Having lunch. Oh, the dining room?" You point out, (link-reveal:"\"It doesn't have a label on the map!\"")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-7-great-hall.jpg">]
+
+"Oops" says Papa.
+
+You and Yitz walk over to the great hall, aka, the dining room.
+
+](else:)[\
+### The Great Hall (The Dining Room)
+]The dining room has a sideboard that is mostly occupied by a large pathos plant, its tendrils look like they could go around the room if unwound. At the end is a tall, dark wood cabinet with glass doors, filled with wine glasses. You dimly remember a clue being hidden there one year. Going around the walnut dining table, which has been seeing heavy use this season, there is a short black cabinet everyone calls the silverware cabinet, with candles, games and debris on top. On the next wall is a long wooden sideboard with most of its surface covered in candles and a sculpture you did of a reclining Medusa. The doors have grates that allow you to see mostly inside to the napkins and other dining room necessities. In the corner is a dark wooden tea cart, somewhat over-elaborately carved.
+
+What will you search [first?]<label|
+* ($linkPersist:"The sideboard with the pathos plant",[The pathos plant barely leaves any room for the lamp that is there already, let alone even the tiniest of books.(replace: ?label)[next?]])
+* ($linkPersist:"The glass cabinet",[You can pretty much see there is only wine glasses in the cabinet but you open the doors to check. ($nope:)(replace: ?label)[next?]])
+* ($linkPersist:"The silverware cabinet",[You open a few drawers but it is pretty clear what you want isn't in the silverware cabinet.(replace: ?label)[next?]])
+* ($linkPersist:"The wooden sideboard",[You open the drawers and take a peak. ($nope:)(replace: ?label)[next?]])
+* ($linkPersist:"The tea cart",[(replace: ?label)[next?]There isn't anything on top, but underneath, there is  a [[very large, heavy book->vin-book]]\
+])
+---
+(display: 'SearchLinks')
+
+
+:: great-room {"position":"425,800","size":"100,100"}
+(storylet: when ($storyForPassage: 'great-room'))\
+(metadata: 'title', 'the Great Room')\
+(if: visits is 1)[\
+### Searching for the Great Room
+You don't even need to (link-reveal:"look at the map")[(show:?map)] to know where the great room is. "There isn't even a great room in Harry Potter." you tell Yitz.|map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-7-great-room.jpg">]
+
+](else:)[\
+### The Great Room
+]The Christmas tree dominates the Great Room. A long time back, you had a rug, wider than you are tall, that was a chess board, with stuffed chess pieces. The chess pieces and rug have long ago been put away but this must be the place.
+
+You send Yitz down to look for this one, there are a //lot// of places to search. And it doesn't help that this is where you all unwrapped your presents. It is clean of all wrapping paper at least - well, clean-ish.
+
+($linkRevealPersist:"Search the cabinet to the left of the fireplace with the buddha statue and the plants.",[ Nope, no books at all.])
+
+($linkRevealPersist:"Search the mantle.",[ You recall Papa once hid one of the clues behind the TV that is above the mantle, but nothing here this time.])
+
+($linkRevealPersist:"Search the cabinet to the right of the fireplace, with the zebra and a bunch of art books.",[ And Yitz finds it! A [[chess book->chess-mazes]] with some origami bookmark that seems quite thick!])
+
+($linkRevealPersist:"Look through the stuff on the end table by the couch.",[ Lots of stuff, but you don't think the books Mama got for Christmas are going to be it.])
+
+($linkRevealPersist:"What about this little end table between the chairs?",[ Nope, just wrapping stuff.])
+
+---
+(display: 'SearchLinks')
+
+
+:: gryffindor {"position":"925,800","size":"100,100"}
+(storylet: when ($storyForPassage: 'gryffindor'))\
+(metadata: 'title', 'Gryffindor Common Rooms')\
+(if: visits is 1)[\
+### Search for the Gryffindor Common Rooms
+You are pretty confident about this one but (link-reveal:"look at the map")[(show:?map)] to verify. Yep, it is your Mama & Papa's bedroom. Strangely, Mama self-identifies as Ravenclaw and Papa has been unanimously identifed as Hufflepuff by both you and your friends.
+|map)[<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-5-gryffindor.jpg">]
+You head up the stairs, then the balcony stairs, then down the stairs to Mama and Papa's bedroom.
+](else:)[
+### Gryffindor Common Rooms
+] Sigh, this is another room with a zillion books. Papa goes and sits by the fireplace to wait for you and Yitz to find this one.
+
+You look through...
+* ($linkRevealPersist:"the long, low shelf across from the bed",[ which takes quite a while as there are a lot of different books. You don't find anything.])
+* ($linkRevealPersist:"the equally long, low shelf next to the bed",[ which takes a bit but they are almost all romance novels, nothing.])
+* ($linkRevealPersist:"Mama's nightstand",[ which is very quick, but useless.])
+* ($linkRevealPersist:"Papa's nightstand",[ and hey! There is only one book here (unusually), [[Harry Potter and the Half-Blood Prince->hp6]].])
+---
+(display: 'SearchLinks')
+
+
+:: headmasters-study {"position":"675,50","size":"100,100"}
+### A Christmas Page Turner
+You and Yitz have brought the last present down to Papa's office to use as a base of operations.
+
+When you open the box, you see that, somehow, Papa has managed to stuff a paperback version of the first Harry Potter book into the box. Underneath is the map from last year's hunt.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/0-0-p-box-hp1-pb-box.jpg" width="750" height="1000">
+
+The book, somewhat worse for wear, is the American version and is titled "Harry Potter and the Sorcerer's Stone" instead of "Harry Potter and the Philosopher's Stone" but you do prefer the American artwork.
+
+(link:"Look for a letter...")[=\
+You look through the box, flip through the book, open up the map, but there isn't any letter. Usually there is a letter that says what is going on, what you need to do, but it is just the book and the map.
+
+(link:"Look through the map thoroughly...")[=\
+Yitz has never seen the map in person, so you go through and show it to him. It takes a bit to get the hang of it again, you had forgotten how many pages there are. This new map has all of the rooms of the house and even some closets have labels. Folding and unfolding to get the different sections right is also a bit tricky. Papa points out to Yitz how the rooms all have Harry Potter place names. Papa's office for example is labeled "Headmaster's Office", the bar is "Potions" and the bookshelf door up the stairs is "The Restricted Section" - but there is no letter in the map.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/the-map.jpg" width="913" height="269">
+
+(link:"Look at the edges of the book...")[=\
+You notice that the edges of the book aren't all completely uniform, you go through the pages one by one in that area and see that one of the pages isn't the same color, it is too white.
+
+[[Examine the page...->examine-hp1-pb-page]]
+
+
+:: hogsmeade-station {"position":"175,675","size":"100,100"}
+(storylet: when ($storyForPassage: 'hogsmeade-station'))\
+(metadata: 'title', 'Hogsmeade Station')\
+(if: visits is 1)[\
+### Searching for the Hogsmeade Station
+You (link-reveal:"flip through several pages on the map")[(show:?show-map)] before finding the Hogsmeade station. It is Aba's bedroom. Once again, you see that you will have to cross the entire house to get to the next location.
+|show-map)[\
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-3-arithmancy-infirmary.jpg">
+]\
+You and Yitz run over to check it out.
+
+](else:)[\
+### The Hogsmeade Station (Aba's Bedroom)
+]Aba's bedroom has several books on her bedside table...
+
+($linkPersist:"Check 'em out!",[You look through the books but they don't seem to be it.
+(link:"Look around some more...")[\
+Yitz is the first to spot it, there is a book titled "All Aboard" sitting on top of an armoire.
+
+[[Inspect the Book!->all-aboard]]
+]])
+---
+(display: 'SearchLinks')
+
+
+:: hp1 {"position":"550,175","size":"100,100"}
+### Harry Potter and the Sorcerer's Stone (Hardback edition)
+($foundBook: 'first')\
+It really looks quite like the paperback edition, but bigger and more pristine.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/1-b-p-slytherin-hp1.jpg">
+
+You thumb through the book. There doesn't seem to be anything in it, no obvious white pages this time.
+
+But wait!
+
+There is a slight gap and there, there is a page that has clearly been pasted over...
+
+(link:"Look at the replaced page...")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/1-b-p-slytherin-hp1-page-front.jpg">
+
+Hunh. There doesn't seem to be any places or clues to speak of. It looks like it is just the original text?
+
+(link:"Keep looking, maybe there is another page")[You look *very* thoroughly but there are no other replaced pages in the book.]
+
+(link:"Yitz says 'Well, the title of the chapter is 'The Man with Two Faces' - maybe that is a clue?")[Yitz says 'Well, the title of the chapter is 'The Man with Two Faces' - maybe that is a clue?"
+
+(link:"'I don't get it,' you say.")[Yitz says, 'Maybe the page has two faces - and there is something written on the other side.'
+
+(link:"That doesn't make any sense")[You continue to read and re-read the page but you can't figure anything else out.]
+
+(link:"Humor Yitz")[Well, Pa did say that the pages aren't permanently stuck. You peel off the replaced page and indeed, there is something on the other side!
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/1-b-p-slytherin-hp1-page-back.jpg">
+(link:"Read the back aloud...")[\
+You read the letter aloud...
+
+<div class="letter">\
+Hermione tried to compose herself, and failing that, brought out her quill and roll of parchment to compose a letter instead.
+
+<div class="handwriting">\
+[$tab]Dearest Morgan,
+
+[$tab]It has been quite the adventurous year, I have so much to tell you about in person. But I have not been able to shake the feeling that something is wrong. I have memories of future events, memories of having done something that has caused all of this. But I am unable to think of a way forward. Is there someone I could – or should – send a message via the Floo network (and why would I know about that?) The mirror of Erised is about to be wrapped up – I saw it in the Entrance Hall, could it provide an answer? While I am able to 'remember' events that haven't happened yet, I'm finding that I have gaps in my memory that are quite distressing. I only wish there was a way you could help out!
+
+[$tab]Best wishes and looking forward to seeing you soon,
+
+[$tab]Hermione \
+</div>\
+
+She sealed the letter but left it on her desk when she walked out of her room.
+</div>\
+
+What is up with these 'memories of future events' and 'gaps in my memory'," you ask?
+
+Yitz just shakes his head.
+
+Papa says, "Yeah, that is a good question! What will you do next?"
+($removeRoom: 'slytherin')\
+($addRoom: 'entrance-hall')\
+($addRoom: 'floo-network')\
+(display: 'SearchLinks')
+]\
+]\
+]\
+]\
+]
+
+
+:: hp2 {"position":"1050,300","size":"100,100"}
+($foundBook: 'second')\
+### Harry Potter and the Chamber of Secrets (Hardback edition)
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-a-p-transfiguration-HP2.jpg">
+
+(link-reveal:"You thumb through the book until you find a replaced page...")[ it is a bit tougher as the paper is a much closer match.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-a-p-transfiguration-hp2-page-front.jpg">
+
+You have this figured out now and you and Yitz carefully peel off the replaced page to (link-reveal: "reveal the back.")[
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-a-p-transfiguration-hp2-page-back.jpg">
+
+(link-reveal:"You read the back to Yitz:")[
+"It's Hermione, writing a letter to me again," you say. But there are two holes in the page. I can see through to the same words underneath.
+
+<div class="letter">\
+<div class="handwriting">\
+[$tab]Dearest Morgan
+
+[$tab]I have the memory of already writing to you–but I also remember taking the polyjuice potion and that is only now about to happen. While I am able to “remember” events that haven't happened yet, I'm finding that I have gaps in my memory that are quite distressing. I have a fading memory of performing a spell...in a book I think? It... didn’t work out somehow.
+
+[$tab]I’m so sorry, I’m sure this all sounds quite maddening–it certainly is for me. I also have some feeling that I should meet someone at the Whomping Willow–but at the same time, that I should do my Arithmancy homework. Silly I know!
+
+[$tab]In any event, my best wishes and hoping you are having a very happy Christmas.
+
+[$tab]Hermione
+
+</div>\
+She sealed the letter but left it on her desk with another letter when she walked out of her room.
+</div>\
+($skipBookNotice: 'first')
+Yitz asks, "So, she's back in time? But a spell didn't work and she doesn't remember how she got there?"
+
+You reply, "That sounds right. We know the Whomping Willow is my old tree house but I don't remember where Arithmancy is."
+
+"It is important to use the map to find the things, the Whomping Willow in particular" says Papa.
+
+($removeRoom: 'transfiguration')\
+($addRoom: 'whomping-willow')\
+($addRoom: 'arithmancy')\
+(display: 'SearchLinks')
+]\
+]\
+]
+
+
+:: hp2-pb {"position":"550,300","size":"100,100"}
+### Harry Potter and the Chambers of Secret (Paperback edition)
+The paperback edition looks like it has the British artwork, which makes you think of Enid Blyton's 'Famous Five' series.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-b-p-floo-network-HP2-PB.jpg">
+
+(link:"You thumb through the book and quickly find the replaced page...")[You thumb through the book and quickly find the replaced page.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-b-p-floo-network-hp2-pb-page.jpg">
+
+(link:"Read the back aloud...")[\
+You read the letter aloud...
+<div class="letter">\
+<div class="handwriting">\
+
+[$tab]Why did you send me this book Ronald? And why through the Floo Network?,
+
+[$tab]It has gotten quite dusty. I suppose it would have been too much for Erroll. But why send it at all? Is someone ill and in need of some light reading? Should I go to the Infirmary? Or maybe I was supposed to return it?
+
+[$tab]This doesn't look like it would go into the main library, more like an annex, waiting until called for.
+
+[$tab]Yours,
+
+[$tab]Hermione \
+</div>\
+
+</div>\
+
+'And then it goes back to Ron and Harry talking,' you say.
+
+Yitz says, "So we have more places to choose from. Which one do you want to do?"
+($removeRoom: 'floo-network')\
+($addRoom: 'infirmary')\
+($addRoom: 'library-annex')\
+(display: 'SearchLinks')
+]\
+]
+
+
+:: hp3 {"position":"550,425","size":"100,100"}
+### Harry Potter and the Prisoner of Azkaban (Hardback edition)
+($foundBook: 'third')\
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/3-b-p-library-annex-hp3.jpg">
+
+You are getting the hang of this now. You quickly thumb through the book and find that page 94, chapter five has been replaced.
+
+(link:"Look at the replaced page...")[This page seems to have some holes in it?
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/3-b-p-library-annex-hp3-page-front.jpg">]
+
+(link:"Peel off the page and look at the back")[With the page peeled off, it is easier to see that there are three holes in the replaced page. 
+
+(link:"Look at the back of the replaced page")[\
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/3-b-p-library-annex-hp3-page-back.jpg">\
+(show:?read-page)\
+]
+
+(link:"Read the back aloud...")[\
+You read the letter aloud...
+
+<div class="letter">\
+After dinner, Hermione couldn’t get to sleep. She finally got out of bed, pulled out her quill and parchment, and began to write.
+
+<div class="handwriting">\
+[$tab]Dearest Morgan,
+
+[$tab]I continue to have odd dreams where I am older and even out of school. In this one dream, I show Harry and Ron something to do with a book–it was similar to a book he had? But somehow, the spell went wrong and that is the last thing I remember.
+
+[$tab]I did have a very funny dream last night. Harry and Moaning Myrtle were sharing a table at Madam Puddifoot’s tea parlor! I am fairly sure that isn’t a real memory! I haven’t seen Moaning Myrtle in quite some time and, oh! I just remembered, I do not think I’ve ever been inside Madam Puddifoots! Why would I dream about that?
+
+[$tab]Hope you do not mind me sharing my odd dreams!
+
+[$tab]Hermione
+
+</div>\
+
+She sealed the letter and put it with the other two, still sitting on her desk. She then went back to bed but didn’t sleep for quite some time.
+</div>\
+---
+(show:?read-page)\
+]\
+|read-page)[\
+($skipBookNotice: 'second')
+(link: "She writes letters but doesn't send them?")[\
+Yitz asked, "So she doesn't seem to actually send the letters off? They just stay on her desk? Is that something from the book?"
+
+"No," you say, "That is something new. But I don't know what it means."
+
+"Curious!" says Papa. "What will you do now?"
+
+($removeRoom: 'library-annex')\
+($addRoom: '2nd-floor-bathroom')\
+($addRoom: 'madam-puddifoots')\
+(display: 'SearchLinks')
+]\
+]\
+]
+
+
+:: hp3-pb {"position":"1050,425","size":"100,100"}
+### Harry Potter and the Prisoner of Azkaban (Paperback edition)
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/3-a-p-arithmancy-hp3-pb.jpg">
+
+Another paperback. You quickly thumb through the book and find that a page from chapter 15, //Quidditch Final// has been replaced.
+
+You (link-reveal:"look at the back of the replaced page")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/3-a-p-arithmancy-hp3-pb-page.jpg">
+(show:?read-page)\
+] and (link-reveal:"read it aloud.")[(show:?read-page)
+"It starts off..." you say...
+<div class="letter">\
+[$tab]‘Where’s Hermione gone?’
+[$tab]Harry looked around, too. Hermione hadn’t entered the classroom, yet Harry knew she had been right next to him when he had opened the door.
+[$tab]‘That’s weird,’ said Harry, staring at Ron. ‘Maybe – maybe she went to the Prefect's bathroom or something?
+[$tab]Ron answered, 'Didn't she say she left her notes in the Dungeons?"
+[$tab]But Hermione didn’t turn up all lesson.
+</div>\
+And then it seems to go back to the regular page....
+]
+|read-page)[\
+---
+($skipBookNotice: 'second')
+"Well," you say, "we could go to the Prefect's bathroom and the Dungeons?"
+
+"I guess" says Yitz. "Do you know where those two are?"
+
+"We were down in the dungeons just now weren't we?" you reply. "I guess we will have to look at the map again."
+
+($removeRoom: 'arithmancy')\
+($addRoom: 'prefects-bathroom')\
+($addRoom: 'dungeons')\
+(display: 'SearchLinks')\
+]
+
+
+:: hp4 {"position":"1050,550","size":"100,100"}
+($foundBook: 'fourth')
+### Harry Potter and the Goblet of Fire
+You give a quick (link-reveal:"glance at the book")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-a-p-dungeons-hp4.jpg">
+] before searching for (link-reveal:"the replaced page.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-a-p-dungeons-hp4-page-front.jpg">
+] You peel off the page and (link-reveal:"look at the back")[(show:?next-steps)
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-a-p-dungeons-hp4-page-back.jpg">
+] before (link-reveal:"reading it aloud.")[(show:?next-steps)
+"It is the usual opening - she is writing another letter to me," you say before reading:
+<div class="letter">\
+<div class="handwriting">\
+[$tab]Dearest Morgan,
+
+[$tab]My memory issues continue to worsen. It seems only yesterday that it was year three at Hogwarts but now I am in year four and feel I am just repeating myself. I cannot think what has happened to my memory. I am sure I – or someone else – needs to travel to the places I have been and...once again, I am not sure. I feel the order is important but admit that is very little to go on.
+
+[$tab]I had another dream. In this one, Ron had broken his Mother’s cauldron and I was telling him to take it to Dervish & Banges to have it repaired – but I am fairly certain that Dervish & Banges do not repair kettles or cauldrons!
+
+[$tab]I wish I had a better letter for you – hopefully you find these dreams amusing!
+
+[$tab]Hermione
+
+She sealed the letter and put it into her bag with the other three sealed, unmailed letters.
+</div></div>]
+|next-steps)[\
+---
+"Dervish & Banges must be on the map," you tell Yitz. "But what is the other place?"
+
+Yitz replies, "She mentions Hogwarts but that is this whole house, right? What is the deal with his 'Mother's cauldron,' do you have a cauldron shop?"
+
+"No, but I think there is a cauldron cupboard," you say.
+
+($removeRoom: 'dungeons')\
+($addRoom: 'cauldron-cupboard')\
+($addRoom: 'dervish-banges')\
+(display: 'SearchLinks')
+]
+
+
+:: hp5 {"position":"550,675","size":"100,100"}
+### Harry Potter and the Order of the Phoenix
+($foundBook: 'fifth')\
+You take the book back to Papa's office where you have amassed quite a number of books and clues. You barely (link-reveal:"give the book a glance")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-b-p-filch-hp5.jpg">
+] before scanning through the book to find the (link-reveal:"replaced page.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-b-p-filch-hp5-page-front.jpg">
+] You quickly peel out the page and (link-reveal:"look at the back")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/5-b-p-filch-hp5-page-back.jpg">
+] before (link-reveal:"reading the page aloud.")[
+---
+"Blah, blah blah" you say, then:
+<div class="letter">\
+<div class="handwriting">\
+[$tab]Dearest Morgan,
+
+[$tab]I hope you won’t be too concerned, but I wanted to let you know that my memory situation continues to deteriorate. I have a memory of talking with Hagrid, Ron & Harry about giants, but now I am in my room without knowing how I got here. It feels as though I was just writing to wish you a merry Christmas, but that also feels ages ago.
+
+[$tab]I also continue to have peculiar dreams. In the last one, I was in a great room – there was a large chess set – not as large as the one from our first year, but quite large. Ron & Harry were on one side and Fred & George were on the other! I didn’t think it was very fair as Fred & George kept shooting off fireworks they had gotten from Zonko’s. Such an odd dream!
+
+[$tab]Your friend,
+
+[$tab]Hermione
+
+She sealed the letter and put it on the pile with the other four.
+</div>\
+</div>\
+---
+($skipBookNotice: 'fourth')
+"So Zonko's is on the map?" Yitz asks.
+
+'Yeah, I'm pretty sure,' you reply.
+
+"If you say so," Yitz says, "so what about the 'large chess set then?"
+
+"Hmm," you reply, "'...in a great room – there was a large chess set...' - oh, the Great Room - the living room!"
+
+($removeRoom: 'filch')\
+($addRoom: 'zonkos')\
+($addRoom: 'great-room')\
+(display: 'SearchLinks')
+]
+
+
+:: hp6 {"position":"1050,800","size":"100,100"}
+### Harry Potter and the Half Blood Prince
+($foundBook: 'sixth')\
+You quickly (link-reveal:"glance at the sixth book in the series")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-a-p-gryffindor-hp6.jpg">
+] and note (link-reveal:"the replaced page has quite a few holes now.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-a-p-gryffindor-hp6-page-front.jpg">
+] You peel off the page and (link-reveal:"look at the back")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-a-p-gryffindor-hp6-page-back.jpg">
+] before (link-reveal:"reading the page aloud.")[
+
+"The usual beginning, she is writing a letter to me..." you say. You continue...
+<div class="letter">\
+<div class="handwriting">\
+[$tab]Dearest Morgan,
+
+[$tab]I don’t know who else I can talk to, but I really am quite concerned  – my memory continues to fragment and the dreams are equally odd. In a recurring one, Ron & Harry are talking about a book Harry once had – it was an important book I remember. There had been a spell put on it and I was demonstrating how one could replicate it but ... then the dream stops.
+
+[$tab]In another one, I’m walking up and down in the restricted section – but I’m not looking for a book! No, I have lost my wand and I’m looking for it!
+
+[$tab]If it wasn’t for the strange memory issues, I’d say the dreams were funny, but I keep thinking they mean something.
+
+[$tab]As always, memory or not, your friend,
+
+[$tab]Hermione\
+</div>\
+She sealed the letter and put it on the pile with the other five.
+</div>(show:?next-steps)\
+]\
+|next-steps)[\
+($skipBookNotice: 'fifth')
+"The restricted section is the secret door to Papa's office," you say, "but what is the second place?"
+
+"What is that about her losing her wand and looking for it?" Yitz asks.
+
+($removeRoom: 'gryffindor')\
+($addRoom: 'lost-wands')\
+($addRoom: 'restricted-section')\
+(display: 'SearchLinks')
+]
+
+
+:: hp7 {"position":"550,925","size":"100,100"}
+### Harry Potter and the Deathly Hallows
+($foundBook: 'seventh')
+This is it! The last book. You don't even (link-reveal:"look at the book")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-b-p-room-of-req-hp7.jpg">
+] and hardly (link-reveal:"give the front of the replaced page a glance.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-b-p-room-of-requirement-hp7-page-front.jpg">
+] You notice that the page has become full of holes by this time as you peel off the page and (link-reveal:"look at the back")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-b-p-room-of-requirement-hp7-page-back.jpg">
+] before (link-reveal:"reading the page aloud.")[
+---
+"Blah, blah blah...," then:
+<div class="letter">\
+<div class="handwriting">\
+[$tab]Dearest Morgan,
+
+[$tab]Despite my ongoing memory loss, I think that I finally remember what I did, and more importantly, what I must do – or rather, what you and hopefully any friends of yours must do.
+
+[$tab]I somehow trapped myself, not in one book but at least seven! And there may be more. You, or someone else, must somehow unite these memories, in order.
+
+[$tab]Sadly, I’m not sure what that exactly means or how it is you need to do it!
+
+[$tab]But I have a lot of faith in you, I’m sure between you and your friend, you will figure it out! I especially hope so as I now remember that I was supposed to tell you where to find your Christmas present!
+
+[$tab]Yours,
+
+[$tab]Hermione
+</div>\
+She sealed the letter and put it on the pile with the other six.
+</div>\
+($skipBookNotice: 'final')
+($removeRoom: 'room-of-requirement')\
+(display: 'SearchLinks')
+]
+
+
+:: hp7-box {"position":"1050,925","size":"100,100"}
+### Harry Potter and the Deathly Hallows?
+($foundBook: 'box')\
+At first glance, it looks exactly like your hardback version of Harry Potter and the Deathly Hallows. But closer inspection reveals that it (link-reveal:"is a box!")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-a-p-restricted-section-hp7-box.jpg">
+] The box opens up like a book, (link-reveal:"with a single sheet of paper inside")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-a-p-restricted-section-box-open.jpg">
+] with only the words //The Spell of Animadvertere// and some strange symbols. The sheet of paper has a bunch of holes in it as well, similar to other pages you have found.
+($skipBookNotice: 'final')
+($removeRoom: 'restricted-section')\
+(display: 'SearchLinks')
+
+
+:: infirmary {"position":"175,425","size":"100,100"}
+(storylet: when ($storyForPassage: 'infirmary'))\
+(metadata: 'title', 'the Infirmary')\
+(if: visits is 1)[\
+### Searching for the Infirmary
+You are starting to get pretty good with the map and this was a recent one so you quickly find it - (link-reveal:"Aba's bathroom.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-3-arithmancy-infirmary.jpg">]
+
+You and Yitz run over to the other side of the house.
+
+](else:)[\
+### The Infirmary (Aba's Bathroom)
+]The 'Infirmary' has many shelves and cupboards but fortunately very few books. A thin gray one catches your eye!
+
+[[Inspect the Infirmary Book!->diseases]]
+---
+(display: 'SearchLinks')
+
+
+:: last-page-first {"position":"50,300","size":"100,100"}
+You realize as you put the last book's page in the box, that it has all the holes, so when you lay the first book's page on top of the stack, you will not see any of the text from the pages underneath.
+
+[[Try again->solve-the-puzzle]]
+
+
+:: law-book {"position":"1050,175","size":"100,100"}
+### Black's Law Dictionary
+You don't really see how this is connected to anything related to Harry Potter, but there is a slip of paper just sticking out at the top.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/1-a-ravenclaw-law.jpg">
+
+You pull out the paper and (link-reveal:"unfold it")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/1-a-p-ravenclaw-affidavit.jpg">
+] before (link-reveal:"reading it aloud...")[
+<div style="font-family:monospace;">
+<span style="text-align:center;display:block;">Affidavit of Hermione J Granger</span>
+I HERMIONE JEAN GRANGER of 8 Heathgate, Hampstead Garden Suburb, London NW11 7AR, 
+currently residing at Hogwarts School of Witchcraft and Wizardry, MAKE OATH and say that:
+
+* I am a current student of Hogwarts School of Witchcraft and Wizardry
+* I am in Gryffindor House
+* I confirm that, whilst I am attending Transfiguration, I cannot recall where I left my notes, they may be in either:
+** The Great Hall, where I had lunch
+** In the Transfiguration classroom, where I revised them
+
+Sworn by   <underline>  <span class="handwriting">Hermione J Granger</span>  </underline>
+				Signature of Deponent
+
+Before me  <underline> <i>Djergke</i> </underline>
+				Signature of Commissioner for Oaths
+
+Sworn at  <underline> Hogwarts School of Witchcraft and Wizardry  </underline>
+
+This   <underline> 25th   day of  December </underline> 2025
+
+</div>\
+
+"So, we go to these places? Gryffindor, for example?" you ask.
+
+Papa says, "Well, Gryffindor wasn't where you left your notes, but yes, I think you have some places to look."
+
+($removeRoom: 'ravenclaw')\
+($addRoom: 'great-hall')\
+($addRoom: 'transfiguration')\
+(display: 'SearchLinks')
+]
+
+
+:: letters-up {"position":"50,550","size":"100,100"}
+With the pages stacked so that Hermione's letters are face up, the //Spell of Animadvertere// just shows a mess of half seen letters.
+
+[[Try again->solve-the-puzzle]]
+
+
+:: library-annex {"position":"425,425","size":"100,100"}
+(storylet: when ($storyForPassage: 'library-annex'))\
+(metadata: 'title', 'the Library-Annex')\
+(if: visits is 1)[\
+### Searching for the Library-Annex
+There are a lot of places that could be called Libraries in this house and it takes a fair bit of time to (link-reveal:"find this on the map")[(show:?show-map)]. You had missed the 'Annex' part of the clue but you finally find it, it is the bookshelves on the balcony over the Great Room.\
+|show-map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-5-gryffindor-library.jpg">
+]
+You and Yitz run up and start looking...
+
+](else:)[\
+### Library-Annex (The Bookshelves by the Balcony)
+]There are three bookshelves, almost floor to ceiling, which one do you want to search?
+* ($linkPersist:"The one farthest left, near the master bedroom, with the drawing of the scream",[Which shelf on the farthest left do you want to search?
+** (link:"The top shelf")[Hey! There it is, a hardback edition of [[Harry Potter and the Prisoner of Azkaban->hp3]]]
+** (link-rerun:"Eh, one of these in the middle")[ ($nope:)]
+** (link:"The bottom shelf")[($nope:)]
+])
+* ($linkPersist:"The wide one in the middle, with the Wizard of Oz books on the top shelf",[Which shelf in the middle do you want to search?
+** (link:"The top shelf")[($nope:)]
+** (link-rerun:"Pick a random one in the middle")[ ($nope:)]
+** (link:"The bottom shelf")[($nope:)]
+])
+* ($linkPersist:"The one farthest right, near the upstairs closet, with the Tolkein books",[Which shelf on the farthest right do you want to search?
+** (link:"The top shelf")[($nope:)]
+** (link-rerun:"Let's try one in the middle")[ ($nope:)]
+** (link:"The bottom shelf")[($nope:)]
+])
+---
+(display: 'SearchLinks')
+
+
+:: lost-wands {"position":"675,925","size":"100,100"}
+(storylet: when ($storyForPassage: 'lost-wands'))\
+(metadata: 'title', 'Lost Wands')\
+(if: visits is 1)[\
+### Searching for Lost Wands
+Yitz is the first to (link-reveal:"find this one")[(show:?map)]. "It is the closet in your bedroom," he says.|map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-6-ravenclaw.jpg">]
+You and Yitz go up stairs and to your closet.
+
+](else:)[\
+### The Department of Lost Wands (Your Closet)
+]While you still have a lot of clothes that you left behind in your closet, and shelves of things also left for another day, there really isn't a lot of looking to do here. You see a [[very small black book->book-of-secrets]] on the top shelf right away that you hadn't noticed until now.
+---
+(display: 'SearchLinks')
+
+
+:: madam-puddifoots {"position":"425,550","size":"100,100"}
+(storylet: when ($storyForPassage: 'madam-puddifoots'))\
+(metadata: 'title', 'Madam Puddifoots')\
+(if: visits is 1)[\
+### Searching for Madam Puddifoots
+Another easy one, Yitz spots it on one of the (link-reveal:"extended pages")[(show:?show-map)], it is Aba's living room and her dining area.
+|show-map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-3-hogsmeade-1.jpg">
+]
+You and Yitz zoom back over to Aba's side of the house....
+
+](else:)[\
+### Madam Puddifoots (Aba's breakfast nook and living room)
+]There is a fair bit of furniture in Aba's living room area:
+* ($linkPersist:"A couch and a salmon-colored divan",[You search both but find nothing.])
+* ($linkPersist:"A large TV cabinet with the doors closed",[You open the doors, revealing the TV and shelves below.
+
+(link:"Check the shelves")[Lots and lots of old DVDs and even VHS tapes and hey! A single book-some kind of romance?
+
+[[Inspect the romance book->romance]]
+]
+
+])
+* ($linkPersist:"The dining table",[The table is bare and nothing underneath it.])
+* ($linkPersist:"A footstool, with lid",[You lift the lid but only see sewing supplies.])
+* ($linkPersist:"A cubical side table next to the couch",[It has a secret-ish sort of door and designed to be a bar, but inside is just more sewing supplies.])
+* ($linkPersist:"A black sideboard with two drawers and cabinet doors",[Napkins, tablecloths, silverware, odds and ends. That's all.])
+---
+(display: 'SearchLinks')
+
+
+:: menus-book {"position":"800,800","size":"100,100"}
+### Menus: A Book for Your Meals and Memories
+Even though you have been blazing through these last books, you have to (link-reveal:"take a moment to look at this one.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-a-d-three-broomsticks-menus.jpg">
+]
+Aba has been using it to record her frequent dinner parties: who attended and what was served. You flip through the pages until (link-reveal:"you come to one")[(show:?menu)(show:?next)] that you can see wasn't part of the original book.|menu)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-a-d-three-broomsticks-menus-menu.jpg">]
+(link-reveal: "You read the menu...")[(show:?next)\
+<div class="letter" style="text-align:center;padding:0;width:50%;min-width:350px;">\
+<div class="handwriting" style="font-size:120%;padding:0">
+Asparagus Vegetable platter
+~
+Herb Roasted Chicken 
+Served with corn on the cob,
+roast potatoes, peas & mushrooms
+~
+Dessert
+
+Cauldron Cake
+with
+Butterbeer Ice Cream
+</div>
+<span style="font-style:normal">Hermione went through the menu.</span>
+"No, this all sound wonderful but this isn't it!"
+</div>
+]
+|next)[\
+Looks like this one isn't on the menu....
+
+($removeRoom: 'three-broomsticks')\
+(display: 'SearchLinks')
+]
+
+
+:: model-rocketry {"position":"300,800","size":"100,100"}
+### Handbook of Model Rocketry
+You give the book a (link-reveal: "quick glance")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-b-d-zonkos-rocketry.jpg">
+] before (link-reveal:"pulling out the bookmark")[(show:?rocket)], this one of a red origami rocket.|rocket)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-b-d-zonkos-rocketry-rocket.jpg">
+]
+You (link-reveal:"unfold the rocket")[(show:?note)(show:?next-steps)] |note)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/6-b-d-zonkos-rocketry-letter.jpg">
+] before (link-reveal: "reading it.")[(show:?next-steps)
+The note reads:
+
+<div class="letter">Hermione could barely fit
+inside Zonko's Joke shop.
+"Is it me," she thought,
+"or has Zonko's gotten a 
+lot smaller since I was 
+here last? This must be
+where Fred & George learned
+how to make their fireworks
+but it doesn't help me."</div>]
+|next-steps)[This path has fizzled.
+
+($removeRoom: 'zonkos')\
+(display: 'SearchLinks')\
+]
+
+
+:: monster-book {"position":"800,425","size":"100,100"}
+### The Monster Book of Monsters
+Well, the Monster Book of Monsters appears to have eaten your page!
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/3-a-d-whomping-monster-book.jpg">
+
+You will have to look elsewhere I'm afraid!
+
+($removeRoom: 'whomping-willow')\
+(display: 'SearchLinks')
+
+
+:: notebook {"position":"300,300","size":"100,100"}
+### A Hogwarts Notebook
+The book is a small brown, leather covered notebook. It has the Hogwarts crest on it. 
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-b-d-entrance-hall-mirror.jpg">
+
+All the pages are blank but there is a slim strip of paper like a bookmark in it.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-b-d-entrance-hall-notebook-note.jpg">
+
+(link:"'How are we going to read this?' you ask out loud.")[\
+'How are we going to read this?' you ask out loud.
+
+'Hold it up to the mirror,' Yitz replies.
+
+'Duh!' you say, holding it up to the mirror and reading aloud:
+
+<div class='letter'>\
+Hermione looked in the Mirror of Erised, holding up the page that had found its way into the book. "I guess my heart's desire is to figure out how to get back, but I already knew that! Oh well, Professor Dumbledore did say to Harry that 'this mirror will give us neither knowledge or truth.'"
+</div>
+So this is, what? A dead-end? What now?
+
+($removeRoom: 'entrance-hall')\
+(display: 'SearchLinks')
+]
+
+
+:: piloting {"position":"300,925","size":"100,100"}
+### Piloting
+<a target="_blank" href="https://en.wikipedia.org/wiki/Chapman_Piloting">Chapman's Piloting</a> is known as the bible of boating, but your interest is held by (link-reveal:"the blue origami sailboat bookmark.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-b-d-boat-house-chapman-piloting-sailboat-letter.jpg">
+
+] You (link-reveal:"unfold it to reveal the note")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/7-b-d-boat-house-chapman-piloting-letter.jpg">
+] which you then (link-reveal:"read aloud.")[
+---
+<div class="letter">
+[$tab]Hermione looked around the boathouse carefully. For a boathouse, it had very few boats.
+[$tab]"I think," she said, "I need to keep looking...."
+[$tab]And so, with one last look behind, she left the boathouse.
+</div>
+
+It seems this ship has sailed...
+
+($removeRoom: 'boathouse')\
+(display: 'SearchLinks')
+]
+
+
+:: potions {"position":"50,800","size":"100,100"}
+### The Potions Room
+Papa's bar is just a step away. There is a small rack of cocktail books that Papa has next to a set of drawers. You quickly look through the possibilities.
+* (link-reveal:"Smuggler's Cove")[ – clearly not.]
+* (link-reveal:"Cocktail")[ – nope.]
+* (link-reveal:"Beachbum Berry Remixed") [ – keep going!]
+* (link-reveal:"The Fine Art of Mixing Drinks")[ – a classic, but nope.]
+* (link-reveal:"A strange brown one with no title")[
+
+The strange brown book is made out of wood! It rattles, but doesn't seem to open?
+* (link-reveal:"Search for a key hole?")[ No key hole.]
+* (link-reveal:"Maybe it twists?")[ Nope.]
+* (link-reveal:"Does the top or bottom slide?")[ It doesn't.]
+* (link-reveal:"Does the spine slide up or down?")[ No....]
+* (link-reveal:"Can you pull on the spine?")[
+You pull on the spine (a thing you should never do with a real book) and the top part of the spine slides out, revealing a drawer!
+
+Inside the drawer is a small card [[that says...->the-card]]
+]
+]
+
+
+:: prefects-bathroom {"position":"675,550","size":"100,100"}
+(storylet: when ($storyForPassage: 'prefects-bathroom'))\
+(metadata: 'title', 'the Prefect\'s Bathroom')\
+(if: visits is 1)[\
+### Searching for the Prefect's Bathroom
+You and Yitz both (link-reveal:"look through the map")[(show:?map)] and find the Prefect's Bathroom on the map with Gryffindor and Ravenclaw. It is your Mama & Papa's bathroom. You are sure getting your exercise on this hunt!
+|map)[\
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-5-gryffindor.jpg">
+]
+](else:)[\
+### The Prefect's Bathroom (The Master Bathroom)
+]There is a shower, a tub with a thousand plants around it, two small rooms, a water closet each for Ma & Pa. Two cabinets with a sink each. A shelf with knick knacks and one, a fair bit deeper, for towels.
+
+You...
+* ($linkPersist:"Look in the shower",[As you expect, you find nothing useful in the shower.])
+* ($linkPersist:"Search the tub area",[As expected, you find nothing useful.])
+* ($linkPersist:"Search the water closets",[Mama's room has a lot of art but no place to hide anything. Papa has a bookshelf of the books he is reading. It is weird that he reads more than one book at once. You don't see any Harry Potter books but at the end is one you gave him two Christmas's ago. [[The Writer's Map->writers-map]].\
+])
+* ($linkPersist:"Look through the sink cabinets",[You open the doors to both cabinets and peer around. Nothing.])
+---
+(display: 'SearchLinks')
+
+
+:: ravenclaw {"position":"925,175","size":"100,100"}
+(storylet: when ($storyForPassage: 'ravenclaw'))\
+(metadata: 'title', 'Ravenclaw Common Rooms')\
+(if: visits is 1)[\
+### Searching for Ravenclaw Common Rooms
+You really don't need (link-reveal:"the map")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-6-ravenclaw.jpg">
+] to know that Ravenclaw is your bedroom. It has figured in many hunts before this one.
+
+](else:)[\
+### Ravenclaw Common Rooms (Your Bedroom)
+]It is strange that something could be hidden in your bedroom all this time. Your desk has several books on it that you haven't paid attention to. There are your two side tables by your bed as well as two short cabinets across from them with short shelves over them. There is also a walk-in closet and a bathroom and that is about it.
+
+($linkPersist:"a) jump on the bed",[You jump up and down on the bed, grinning like mad.
+"Hello? Scavenger hunt?" calls out your Papa.
+
+"Looking!" you say.
+
+"I think you will have more luck down here!" says Papa.])
+($linkPersist:"b) look through the desk", [The books are all the ones you expect to see, nothing in the drawers.])
+($linkPersist:"c) search the side tables",[Nothing on top other than the lamps and the stuff you brought. You look in the drawers and the cabinets. ($nope:)])
+($linkPersist:"d) short cabinets",[Nothing on or in the left side. On the right is your old law dictionary. You forget who gave it to you. You much prefer looking things up on your phone.
+
+Hunh, you do see there is a slip of paper, just barely sticking out.
+
+[[Check out the book!->law-book]]
+])
+($linkPersist:"e) walk-in closet",[Papa points out that your closet is labeled //Lost Wands// on the map, so it is unlikely there is anything you want in there.])
+($linkPersist:"f) search the bathroom",[Papa points out to you that your bathroom is labeled //Peeves may lurk here//, so it isn't a place to search, probably.])
+---
+(display: 'SearchLinks')
+
+
+:: restricted-section {"position":"925,925","size":"100,100"}
+(storylet: when ($storyForPassage: 'restricted-section'))\
+(metadata: 'title', 'the Restricted Section')\
+(if: visits is 1)[
+### Search for the Restricted Section
+No need to (link-reveal:"look at the map")[(show:?map)] for this one!|map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-8-potions.jpg">
+]](else:)[\
+### The Restricted Section (Papa's secret bookshelf)
+] You and Yitz go up the stairs from Papa's office and shut the bookshelf door. Normally, the Harry Potter books are on the second shelf but they have clearly been moved around today.
+
+You find that...
+* (link-reveal:"The top shelf")[ only contains Jorge, a horse's skull, and the Lord of the Rings books.]
+* (link-reveal:"The second shelf")[ today has only one Harry Potter book. [[Harry Potter and the Deathly Hallows->hp7-box]]]
+* (link-reveal:"The third shelf")[ has the Mysterious Benedict Society, the Name of this Book is Secret and a bunch of Feynman books.]
+* (link-reveal:"The fourth shelf")[ has the Six of Crows, the Stephanie Meyers series, and the Hunger Games....]
+* (link-reveal:"The fifth shelf")[ - chess books, random stuff, a lot of books on tree houses....]
+* (link-reveal:"The bottom shelf")[ has a large annotated Sherlock Holmes, some computer books and other junk.]
+---
+(display: 'SearchLinks')
+
+
+:: romance {"position":"550,550","size":"100,100"}
+### No Man's Mistress
+The romance book is a double header, //More Than a Mistress// and //No Man's Mistress//. It is quite pink. In the pink paperback is another origami bookmark. This one looks like a howler, with dark red lipstick, although the writing is on the outside.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-b-p-puddifoots-romance-love-letter.jpg">
+
+(link:"Unfold the howler")[You unfold the howler and reveal a note that almost seems to be from the romance book - but staring Hermione?
+
+(link:"Look at the note")[\
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-b-p-puddifoots-romance-letter.jpg">\
+(show:?read-page)]\
+
+(link:"Read the note aloud...")[\
+You read the note aloud...
+<div class="letter">\
+After Rinaldo stormed off, Hermione
+consoled herself by writing in her
+diary.
+<div class="handwriting">\
+[$tab]Dear Diary, I continue to feel out
+of place as well as having the
+oddest of dreams. Last night I
+dreamed I took a train to
+see a man named Filch, who had
+my memories in a jar. I have no
+idea what that could mean 
+or what to do. Help!
+</div>\
+</div>\
+(show:?read-page)\
+]
+
+|read-page)[\
+---
+"'Filch' must mean Filch's office," you tell Yitz. "But what is the bit about taking a train? And memories in jar?"
+
+Yitz replies, "I can't imagine what the memories in a jar is about, but don't they ride on a train in the movies?"
+
+"Yes, they go from King's Cross station to Hogsmeade," you say. "Oh, is there a Hogsmeade station on the map?"
+
+($removeRoom: 'madam-puddifoots')\
+($addRoom: 'filch')\
+($addRoom: 'hogsmeade-station')\
+(display: 'SearchLinks')
+]\
+]
+
+
+:: room-of-requirement {"position":"425,925","size":"100,100"}
+(storylet: when ($storyForPassage: 'room-of-requirement'))\
+(metadata: 'title', 'the Room of Requirement')\
+(if: visits is 1)[\
+### Searching for the Room of Requirement
+Another one for which you do not need to  (link-reveal:"consult the map.")[(show:?map)] You, Mama, and Papa have called the secret room in your bedroom "the Room of Requirement" since you moved back in.|map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-6-ravenclaw.jpg">]
+
+You and Yitz run back to your room. You have to schlep a ridiculously large stuffed bear and some other things out of the corner before you can push the wall. It clicks in, then out about an inch, allowing you to swing it away from the rest of the mural. You didn't really move the bear far enough and so you have to squeeze past it.
+
+](else:)[\
+### The Room of Requirement (Your secret room)
+]The oddly shaped secret room is currently filled with unused luggage and other cast-offs that you didn't take with you. You promptly...
+* ($linkPersist:"...dig through the luggage.",[You bring out all of the luggage and open up each one. Nothing. Phew, that was a lot of work.
+
+"Hey, who is going to put these back?" asks Papa.
+
+])
+* ($linkPersist:"...look on the small shelf by the lamp.",[On a small shelf your Papa made for you is the last book in the series, [[Harry Potter and the Deathly Hallows->hp7]].
+])
+* ($linkPersist:"...search the lamp.",[You give the lamp a quick glance but clearly nothing is hidden here.])
+---
+($foundBook:"sixth")\
+(display: 'SearchLinks')
+
+
+:: slytherin {"position":"425,175","size":"100,100"}
+(storylet: when ($storyForPassage: 'slytherin'))\
+(metadata: 'title', 'Slytherin Common Rooms')\
+(if: visits is 1)[\
+### Search for Slytherin Common Rooms
+You and Yitz (link-reveal:"consult the map.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-8a-potions-slytherin.jpg">
+] It takes a bit of searching but you finally see that it is the Guest room - right next door to Papa's office!
+
+](else:)[
+### Slytherin Common Rooms (The Guest Room)
+]As you walk into the guest room, your heart sinks a bit. There is a bookshelf stuffed with books immediately to your left, three bookshelves to your right, and another one that is semi-barricaded by furniture to the right of the window opposite you. Under the window is a side table with a lamp, next to a bed with approximately 14 assorted pillows and stuffed animals. 
+
+Against the right wall is, going from farthest to closest:
+    a) one of those 1980's component stereo dealies, with a table lamp on it. Not quite old enough to be vintage, it is what is semi-barricading the bookshelf across from you.
+    b) a wooden cabinet with one of those roll-a-doors that slide in. On top is the large chess board holding the pieces your Mama made for your Papa.
+    c) your old desk, which you always hated. The top is glass, which allows you to see that there are a bunch of old books crammed in the drawer underneath, but it makes a rotten surface to write on and you always felt that it would shatter at a moment's notice, shredding you into a zillion pieces. Next to it is a floor lamp, and then you get to the three, stuffed bookshelves to your right.
+
+Oh, on the left wall is a closet. Last year, you had to open it up to find one of the clues on top of a broken clock that is still probably inside.
+
+($linkPersist:"a) jump on the bed",[You gleefully jump up and down on the bed.
+"What are you, twelve?" calls out your Papa.
+"Searching the bed," you say.
+"Well, sorry, nothing there!" says Papa.])
+
+($linkPersist:"b) search the bedside table - it has two big drawers?",[You search the bedside table, grunting at the weight of the drawers. Nope, just a bunch of old files.])
+
+($linkPersist:"c) try searching the semi-barricaded bookshelf across from you?",[You peer over and around the stereo blocking the shelves. Wow, dusty. If this was a Lord of the Rings scavenger hunt, maybe. But nothing catches your eye and it doesn't look like it has been touched in quite a while.])
+
+($linkPersist:"d) check out that stereo. It has a glass door, which seems less likely to hide anything, but who knows?",[You can see as you get closer to the stereo that the only thing in the cabinet is the finest stereo components that could be had for 99$ in 1980.])
+
+($linkPersist:"e) The cabinet, which you know to be stuffed with puzzles but maybe there is room for a book inside?",[You force, with some difficulty, the doors to roll back into the sides of the cabinets. Lots of puzzles. Way too many puzzles. No books.])
+
+($linkPersist:"f) The desk, ugh, really, you'd rather not touch it but you can see through the glass if you wanted.",[As you get close to the desk and look down on it, you can see the books under the glass. Travel guides, 'Birds of North America', an old sewing kit. Nothing to write home about.])
+
+($linkPersist:"g) Go through the three bookshelves to your right",[Wow, you chose to go through the maximum number of books at one time, hunh? Well, you don't shun hard work clearly. First shelves are computer books, then a bunch of nothing, a shelf of books all on words, I guess? More computer books. The next two shelves appear to all be romances. Nothing to see here.])
+
+($linkPersist:"h) Go through the bookshelf to your left.",[The top of the bookshelf to the left has a bunch of Harry Potter LEGO on it. That seems promising. **Hey,** on the first shelf is a hard back version of //Harry Potter and the Sorcerers Stone!//
+
+[[Inspect the book->hp1]]
+])
+
+($linkPersist:"i) Go through the closet, maybe it is just sitting on the clock again?",[You slide open the closet. Yep, there is the clock. There is a bunch of junk in here, but no books.])
+---
+(display: 'SearchLinks')
+
+
+:: solve-the-puzzle {"position":"100,175","size":"100,100"}
+(storylet: when $finalPuzzle is true)\
+(metadata: 'title', 'Solve the final puzzle')\
+### Solve the final puzzle
+(if: visits is 1)[\
+You and Yitz return to the Headmaster's study (aka, your Papa's office) where you have been collecting all of your clues. You more or less tried to keep them in order. The pages you have peeled off of each of the hardback copies of Harry Potter are sitting on top of their respective book.
+
+"So," says Yitz, "we are supposed to put these pages together somehow and look through this spell page for the last clue?"
+
+"I think so," you say. "The question is, what order should they be in?"](else:)[\
+Hmm, what should we try this time?]
+* You think you should put page two on top of page one and three on top of two until you put the box page on top of the last book's page. That is, we would be going [[back in time->first-page-first]].
+* No, you should have the last book's page on the bottom and end with the first book's page on the top. So we would be going  [[forward in time->last-page-first]].
+
+
+:: startup [startup] {"position":"300,50","size":"100,100"}
+<!-- Rooms in roomsToSearch are open storylets and so available for searching in the footer. -->\
+(set: $roomsToSearch to (ds:))\
+(set: $addRoom to (macro: str-type _roomName, [
+    (set: $roomsToSearch to it + (ds: _roomName))(out-data:"")
+]))\
+(set: $removeRoom to (macro: str-type _roomName, [
+    (set: $roomsToSearch to it - (ds: _roomName))(out-data:"")
+]))\
+<!-- For storylets -->\
+(set: $storyForPassage to (macro: str-type _roomName, [
+(out-data: $roomsToSearch contains _roomName and (passage:)'s name is not _roomName)
+]))\
+<!-- Text utilities -->\
+(set: $tab to "&nbsp;&nbsp;&nbsp;&nbsp;")\
+(set: $nope to (macro:[(output:)[(either: "Nope, nothing.", "Hmm, no, not here.", "You don't find anything.", "Nada.", "You don't find a thing.", "Nothing.", "Not here....", "Nope, not here.")]]))\
+(set: $weird to (macro:[(output:)[(either: "Weird", "Strange", "Curious", "Hunh", "Uh, so")]]))\
+(set: $yitzShrug to (macro:[(output:)[(either: "Yitz shrugs.", "Yitz says 'You're the expert!'", "Yitz says, 'Yeah, it is odd.'", "'Yeah, ' Yitz says, 'I guess we find it later?'")]]))\
+<!-- For tracking if user has found all 7 hardback pages for final clue -->\
+(set: $foundBooks to (ds:))\
+(set: $foundBook to (macro: str-type _book, [
+    (set: $foundBooks to it + (ds: _book))(out-data:"")
+]))\
+<!-- Special case when finding seventh and haven't found the box -->\
+(set: $skipBookNotice to (macro: str-type _book, [
+(if: _book is "final")[
+    (if: $foundBooks contains "seventh" and $foundBooks contains "box")[
+        (out:)[(set: $finalPuzzle to true)\
+        ---
+        "I think this is it," you say, "I think we are ready to [[solve the puzzle->solve-the-puzzle]]!"]
+    ](else:)[
+        (out:)[\
+        ---
+        "I think we are missing something," you say, "I think we need to keep searching." ]
+    ]
+]
+(if: $foundBooks contains _book)[
+        (out:)[]
+    ](else:)[
+    	(out:)[
+            "($weird:), shouldn't we have found the [_book] book before this one?" you ask.
+
+            ($yitzShrug:)
+    	]
+	]
+]))\
+<!-- linkPersist & linkRevealPersist -->\
+<!-- Support for persistent links (once clicked, continue to show revealed content) -->\
+(set: $persistCounter to (dm:))(set: $persistTotal to (dm:))(set: $visitedLinks to (ds:))\
+(set: $linkPersister to (macro: str-type _linkType, str-type _title, codehook-type _content, [
+    <!-- Called for each 'linkPersist' in passage -->
+    (set: _page to ((passage:)'s name))
+    (if: $persistCounter does not contain _page)[(set: $persistCounter to it + (dm:_page, 0))]
+    (set: _totalLinks to _page of $persistCounter)
+    (if: $persistTotal does not contain _page)[(set: $persistTotal to it + (dm:_page, _totalLinks))]
+    (set: _linkCount to 1 + _page of $persistCounter)
+    (if: visits > 1)[<!-- handle wrap-around on future visits-->
+        (set: _linkTotal to _page of $persistTotal)
+        (if: _linkCount > _linkTotal)[(set: _linkCount to 1)]
+    ]
+    (set: $persistCounter to it + (dm:_page, _linkCount))
+    (set: _linkID to (str: _page, "-", (str:_linkCount)))
+    (if: $visitedLinks does not contain _linkID)[
+        <!-- Not yet visited, show link -->
+        (if: _linkType is 'link-reveal')[
+            (out:)[(link-reveal:_title)[(set:$visitedLinks to it + (ds:_linkID))_content]]
+        ](else:)[
+            (out:)[(link:_title)[(set:$visitedLinks to it + (ds:_linkID))_content]]
+        ]
+    ](else:)[
+        <!-- Has been visited, just show content -->
+        (if: _linkType is 'link-reveal')[
+            (out:)[(str:_title,_content)]
+        ](else:)[
+            (out:)[(str:_content)]
+        ]
+    ]
+]))<!-- end of linkPersister -->\
+(set: $linkPersist to (macro: str-type _title, codehook-type _content, [
+	(out:)[($linkPersister:'link', _title, _content)]
+]))\
+(set: $linkRevealPersist to (macro: str-type _title, codehook-type _content, [
+	(out:)[($linkPersister:'link-reveal', _title, _content)]
+]))
+
+
+:: the-card {"position":"50,925","size":"100,100"}
+(box:"X")[\
+//I didn't have room for your present in the library so it is stored in the bottom drawer of the cabinets next to this book.//
+
+<div class="letter" style="text-align:center;padding:0;width:75%;">\
+<div class="handwriting" style="font-size:200%;padding:0">
+Merry Christmas!
+</div>
+</div>]
+
+
+:: three-broomsticks {"position":"675,800","size":"100,100"}
+(storylet: when ($storyForPassage: 'three-broomsticks'))\
+(metadata: 'title', 'the Three Broomsticks')\
+(if: visits is 1)[\
+### Searching for the Three Broomsticks
+You have gotten quite fast at this by now and quickly (link-reveal:"go to the first 'extended' page")[(show:?map)] in the map. Yes, as you suspected, it is Aba's kitchen.
+|map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-3-hogsmeade-1.jpg">
+]
+You and Yitz head back up the stairs and over to Aba's....
+
+](else:)[
+### The Three Broomsticks (Aba's Kitchen)
+]Aba's kitchen has a floor-to-ceiling cabinet, a wrap-around counter with cabinets and drawer's underneath and cabinets above with glass doors.
+
+The counter still has this morning's breakfast soufflé, but also a spice rack, a section where she stores her recipes and notes, more spice racks and kitchen utensils and tools.
+
+There is also a fridge and an oven but you are pretty sure Papa hasn't put anything there on such a big cooking day.
+* ($linkRevealPersist: "You search the floor-to-ceiling cabinet",[ which goes quickly as there are only eight doors. Nothing.])
+* ($linkRevealPersist: "You search the cabinets and drawers under the counter-top",[ which takes quite a while as there are a lot of drawers and you need to bend down to look in all the cabinets. Sadly, nothing to show for your trouble.])
+* ($linkRevealPersist: "You search the stuff on the counter-top",[. By chance, you go through the recipes and notes first. There is a book behind the recipe holder, [[Menus->menus-book]] which looks promising!])
+* ($linkRevealPersist: "You search the cabinets above the counter-top",[ quickly. You can see at a glance nothing is in them that is for you.])
+* ($linkRevealPersist: "Heck with it, you also search the fridge and poke in the oven",[ but only find food in various states of readiness.])
+---
+(display: 'SearchLinks')
+
+
+:: transfiguration {"position":"925,300","size":"100,100"}
+(storylet: when ($storyForPassage: 'transfiguration'))\
+(metadata: 'title', 'Transfiguration')\
+(if: visits is 1)[\
+### Searching for Transfiguration
+You are pretty sure you know this one by heart. Yes, (link-reveal:"here it is on the map")[(show:?show-map)], Mama's studio.
+|show-map)[\
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-3-transfiguration-filch.jpg">]
+](else:)[
+### Transfiguration (Mama's Studio)
+]The studio is also her office and there are a bewildering number of places to search:
+* ($linkPersist:"A bureau with a mirror under it",[There is no way to even get to it with the chairs and the table in front.])
+* ($linkPersist:"An easy chair, a table covered with detritus from wrapping and a small desk chair with more wrapping detritus.",[Yeah, there is nothing here.])
+* ($linkPersist:"A counter with a sink with drawers underneath and a cabinet above.",[You open all the drawers and cabinets as fast as you can, it still takes a while. ($nope:)])
+* ($linkPersist:"A cabinet with bookshelves on top",[You scan through the shelves, they are all art books of various types - Until you come to [[Harry Potter and the Chambers of Secret->hp2]].])
+* ($linkPersist:"Her easel and drawing table",[You quickly see there is nothing here.])
+* ($linkPersist:"Her desk",[You are reluctant to go through her papers and drawers, you are pretty sure this isn't it.])
+---
+(display: 'SearchLinks')
+
+
+:: vin-book {"position":"800,300","size":"100,100"}
+### Le Grand Livre Du Vin
+The book is enormous and very heavy. Yitz carries it downstairs to Papa's office where, upon inspection, you find a small envelope, being used as a bookmark for the wineries in Dijon.
+
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-a-d-great-hall-grand-livre-du-vin-envelope.jpg">
+
+The envelope (link-reveal:"unfolds to reveal a letter.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/2-a-d-great-hall-grand-livre-du-vin-letter.jpg">
+
+Which you (link-reveal:"read aloud.")[
+
+<div class='letter'>\
+<div class="handwriting">\
+[$tab]Dear Morgan,
+
+[$tab]It has been so great to revisit Dijon. I remember visiting the wineries with my parents to the south. There was a winery that reminded me of you–'Morgon'! It sounded like your name, but with a french accent.
+[$tab]I remember redoing my History of Magic essay...but I’m not sure I remember much else?
+[$tab]Someone else went to France but...no, I’m afraid I do not remember. I do so wish you could help me somehow but I do not think this is the right path....
+
+[$tab]Your friend,
+
+[$tab]Hermione
+</div></div>
+---
+"Hmm," says Papa. "I do not recall there being a 'History of Magic' on the map. And certainly no wineries or France!"
+
+"So this is a dead-end? What do we do now?" you ask.
+
+"Keep searching!" says Papa.
+
+($removeRoom: 'great-hall')\
+(display: 'SearchLinks')
+]]
+
+
+:: whomping-willow {"position":"675,425","size":"100,100"}
+(storylet: when ($storyForPassage: 'whomping-willow'))\
+(metadata: 'title', 'the Whomping Willow')\
+(if: visits is 1)[\
+### Searching for the Whomping Willow
+You know the Whomping Willow is the tree house but it is raining pretty hard right now and going outside doesn't sound that fun. You (link-reveal:"open up the map")[(show:?show-map)] and find on the next to last page a little fold out of a secret passage to the Whomping Willow - in the Wine Cellar.
+|show-map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2024-clock-tower-christmas/map-8c-willow-pullout-3.jpg">
+]
+You and Yitz head downstairs....
+
+](else:)[\
+### The Secret Path to the Whomping Willow (The Wine Cellar)
+]There is a lot more junk than wine in the wine cellar. That said, it probably doesn't take more than a minute or two for you to spot a furry box-like object on one of the top shelves. [[The Monster Book of Monsters!->monster-book]]
+---
+(display: 'SearchLinks')
+
+
+:: writers-map {"position":"800,550","size":"100,100"}
+### The Writer's Map
+//The Writer's Map: An Atlas of Imaginary Lands//, is a large hardback book with a beautiful, full-color map of some imaginary place.
+
+(link-reveal:"You look at the book")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-a-d-prefects-bath-maps-for-writers.jpg">
+] and see (link-reveal:"a bookmark.")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-a-d-prefects-bath-maps-for-writers-map-1.jpg">
+]
+
+It is an origami version of a small Marauder's Map! As you (link-reveal: "pull the flaps")[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-a-d-prefects-bath-maps-for-writers-map-2.jpg">
+] the message inside spins around to (link-reveal: "reveal the note inside.")[(show:?next-steps)
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/4-a-d-prefects-bath-maps-for-writers-map-3.jpg">
+]
+(link-reveal: "You read the note to Yitz.")[
+
+<div class='letter' style="text-align:center;">
+*
+Hermione
+poured over the beau-
+tiful details of the map.
+Normally, the map would be busy
+with footsteps, labled with all the denizens
+of Hogwarts. But though she turned page after
+page and unfolded each piece, there was no one else
+on the map but her own figure.
+“This really is a work of art”, she said, “but
+I’m afraid it isn’t helping me. I’m still
+quite, quite lost. I shall have
+to keep looking....”
+⊕
+</div>(show:?next-steps)\
+]
+
+|next-steps)[\
+---
+It would seem this map hasn't helped you find your way....
+
+($removeRoom: 'prefects-bathroom')\
+(display: 'SearchLinks')
+]
+
+
+:: zonkos {"position":"175,800","size":"100,100"}
+(storylet: when ($storyForPassage: 'zonkos'))\
+(metadata: 'title', 'Zonko\'s Joke Shop')\
+(if: visits is 1)[\
+### Searching for Zonko's Joke Shop
+You are pretty sure this was one of the new pages but it still takes some time to (link-reveal:"find it on the map")[(show:?show-map)] as it is so small - the little closet in Aba's office!
+|show-map)[
+<img src="https://www.heithcock.com/images/scavengerhunts/2025-christmas-page-turner/map-3-arithmancy-infirmary.jpg">]
+](else:)[\
+### Zonko's Joke Shop (Aba's Office Closet)
+]There is barely any room for two people to stand in the small walk-in closet. It is filled with odds and ends. Shelves cover three walls.
+
+($linkRevealPersist:"By far the biggest section is the wall-to-wall shelves on the right.",[ Sadly, after much searching, you find it a dud.])
+
+($linkRevealPersist:"There are also some shelves directly across from you, with a tiny window to give some light to the room.",[ That light only confirms there is nothing here, regrettably.])
+
+($linkRevealPersist:"There are also the shelves on the left.",[ That's it! A book high up on the top shelf, the [[Handbook of Model Rocketry->model-rocketry]]!])
+
+($linkRevealPersist:"You could also squeeze in with Yitz to shut the door to see if anything is behind it.",[ So that is where that cardboard table lives! But you don't see anything else.])
+---
+(display: 'SearchLinks')
+
+
+:: StoryStylesheet [stylesheet]
+@import url('https://fonts.googleapis.com/css2?family=Modern+Antiqua&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Eagle+Lake&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bokor&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&@display=swap');
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+html, body {
+    background-color: #F1E9D2;
+}
+
+tw-story {
+    background-color: #F1E9D2;
+    color: #211100;
+  	font-family: 'Crimson Text', Garamond, serif;
+}
+
+tw-link, .visited, .enchantment-link {
+        /* Add your CSS properties here */
+        color: #211100; /* Change link color */
+        text-decoration: underline; /* Remove underline */
+        font-weight: bold; /* Make text bold */
+}
+
+.letter {
+  padding-left:1em;
+  font-weight:400;
+  font-style:italic;
+}
+
+.handwriting {
+  padding-left:1em;
+  font-family: 'Dancing Script', 'Eagle Lake', 'Verdana', 'Roboto', cursive;
+}
